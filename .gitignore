@@ -1,0 +1,35 @@
+# ---- OS files ----
+.DS_Store
+Thumbs.db
+
+# ---- Logs ----
+*.log
+*.log.*
+logs/
+
+# ---- IDEs & editors ----
+# IntelliJ / JetBrains
+.idea/
+*.iml
+out/
+
+# ---- Java / Spring Boot ----
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.db
+
+# ---- Docker ----
+*.pid
+*.seed
+docker-compose.override.yml
+.docker/
+.dockerignore
+
+# ---- Coverage / test output ----
+coverage/
+.nyc_output/
+.junit/
+test-output/
