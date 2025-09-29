@@ -29,6 +29,15 @@ services:
     networks:
       - postgres
     restart: unless-stopped
+  rabbitmq:
+    image: rabbitmq:4.1.4-management-alpine
+    container_name: rabbitmq
+    environment:
+      - 'RABBITMQ_DEFAULT_PASS=secret'
+      - 'RABBITMQ_DEFAULT_USER=user'
+    ports:
+      - "5672:5672"
+      - "15672:15672"
 
 networks:
   postgres:

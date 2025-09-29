@@ -1,0 +1,49 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: notification
+  datasource:
+    password: password
+    url: jdbc:postgresql://localhost:5432/notification
+    username: 'postgres_bek'
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: true
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: user
+    password: secret
+#    addresses: localhost:5672
+  cloud:
+    consul:
+      host: localhost
+      port: 8500
+      discovery:
+        register: true
+        prefer-ip-address: true
+
+rabbitmq:
+  exchanges:
+    internal: internal.exchange
+  queues:
+    fraud-notification: fraud.notification.queue
+    customer-notification: customer.notification.queue
+  routing-keys:
+    fraud-notification: fraud.notification.routing-key
+    customer-notification: customer.notification.routing-key
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
